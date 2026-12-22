@@ -1,0 +1,5 @@
+user_id,full_name,email,phone,income_bracket,label
+101,Aarav Sharma,[REDACTED_EMAIL],[REDACTED_PHONE],high,1
+102,Priya Verma,[REDACTED_EMAIL],[REDACTED_PHONE],medium,0
+103,Rohan Das,UNKNOWN,[REDACTED_PHONE],low,0
+104,Neha Singh,[REDACTED_EMAIL],UNKNOWN,high,1

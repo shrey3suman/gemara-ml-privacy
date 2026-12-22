@@ -1,0 +1,55 @@
+title: ML Training Dataset Privacy & Quality Controls
+metadata:
+  id: ML.PRIVACY
+  type: ControlCatalog
+  gemara-version: "1.6.0"
+  description: Automated privacy and data-quality controls for machine learning CSV datasets.
+  version: 0.1.0
+  author:
+    id: shrey3suman
+    name: Shreya Suman
+    type: Human
+  applicability-groups:
+    - id: ml-training
+      title: ML Training Datasets
+      description: Tabular datasets used for model training or fine-tuning.
+groups:
+  - id: ML.PRIVACY.PII
+    title: Personal Data & PII Protection
+    description: Controls preventing raw personally identifiable information from entering training splits.
+  - id: ML.PRIVACY.QUAL
+    title: Dataset Integrity & Hygiene
+    description: Controls ensuring training datasets are deduplicated and complete.
+controls:
+  - id: ML.PRIVACY.CTL01
+    title: No Exposed Email Addresses
+    objective: Prevent raw user email addresses from leaking into ML training data.
+    group: ML.PRIVACY.PII
+    assessment-requirements:
+      - id: ML.PRIVACY.CTL01.AR01
+        text: Training datasets MUST NOT contain unmasked email addresses in any column.
+        applicability: ["ml-training"]
+  - id: ML.PRIVACY.CTL02
+    title: No Exposed Phone Numbers
+    objective: Prevent raw mobile or telephone numbers from leaking into ML training data.
+    group: ML.PRIVACY.PII
+    assessment-requirements:
+      - id: ML.PRIVACY.CTL02.AR01
+        text: Training datasets MUST NOT contain unmasked phone numbers in any column.
+        applicability: ["ml-training"]
+  - id: ML.PRIVACY.CTL03
+    title: No Exposed Government or National ID Patterns
+    objective: Prevent 12-digit national ID patterns or IP identifiers from entering training data.
+    group: ML.PRIVACY.PII
+    assessment-requirements:
+      - id: ML.PRIVACY.CTL03.AR01
+        text: Training datasets MUST NOT contain 12-digit ID numbers or raw IPv4 addresses.
+        applicability: ["ml-training"]
+  - id: ML.PRIVACY.CTL04
+    title: Dataset Deduplication & Completeness
+    objective: Prevent duplicate records and missing values from skewing model training.
+    group: ML.PRIVACY.QUAL
+    assessment-requirements:
+      - id: ML.PRIVACY.CTL04.AR01
+        text: Training datasets MUST NOT contain exact duplicate rows or empty cells.
+        applicability: ["ml-training"]

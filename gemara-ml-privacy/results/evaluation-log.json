@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "catalog-id": "ML.PRIVACY",
+    "gemara-version": "1.6.0",
+    "timestamp": "2026-12-22T15:02:54.501148+00:00",
+    "target-dataset": "sample_data/sanitized_train.csv"
+  },
+  "overall-result": "PASS",
+  "total-rows": 4,
+  "evaluations": [
+    {
+      "control-id": "ML.PRIVACY.CTL01",
+      "requirement-id": "ML.PRIVACY.CTL01.AR01",
+      "title": "No Exposed Email Addresses",
+      "result": "PASS",
+      "message": "No unmasked emails found."
+    },
+    {
+      "control-id": "ML.PRIVACY.CTL02",
+      "requirement-id": "ML.PRIVACY.CTL02.AR01",
+      "title": "No Exposed Phone Numbers",
+      "result": "PASS",
+      "message": "No unmasked phone numbers found."
+    },
+    {
+      "control-id": "ML.PRIVACY.CTL03",
+      "requirement-id": "ML.PRIVACY.CTL03.AR01",
+      "title": "No Exposed Government or National ID Patterns",
+      "result": "PASS",
+      "message": "No 12-digit ID or IPv4 patterns found."
+    },
+    {
+      "control-id": "ML.PRIVACY.CTL04",
+      "requirement-id": "ML.PRIVACY.CTL04.AR01",
+      "title": "Dataset Deduplication & Completeness",
+      "result": "PASS",
+      "message": "Dataset has zero duplicates and zero empty cells."
+    }
+  ]
+}
